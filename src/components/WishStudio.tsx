@@ -152,7 +152,8 @@ export default function WishStudio({ initialCount, siteUrl }: WishStudioProps) {
             <div className="studio-link-preview" aria-live="polite">
               <span>Your link:</span>
               <strong>
-                {cleanHost}/{slugPreview}
+                <span className="studio-link-host">{cleanHost}/</span>
+                <span className="studio-link-slug">{slugPreview}</span>
               </strong>
             </div>
 
@@ -223,7 +224,24 @@ export default function WishStudio({ initialCount, siteUrl }: WishStudioProps) {
             {count.toLocaleString()} {count === 1 ? "wish" : "wishes"} created ·
             Free &amp; instant
           </span>
-          <span>Made by Gloro Solutions</span>
+          <span>
+            Made by{" "}
+            <a
+              href="https://glorosolutions.com"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Gloro Solutions
+            </a>{" "}
+            ·{" "}
+            <a
+              href="https://glorosolutions.com"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              glorosolutions.com
+            </a>
+          </span>
         </footer>
       </div>
     </main>

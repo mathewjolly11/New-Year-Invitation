@@ -1225,7 +1225,7 @@
       background: linear-gradient(175deg, var(--arch-top) 0%, var(--arch-mid) 56%, var(--arch-bottom) 100%);
       border: 1.5px solid rgba(212, 169, 89, 0.72);
       border-radius: 220px 220px 24px 24px;
-      padding: 36px 26px 26px;
+      padding: clamp(56px, 7.5dvh, 68px) 26px 26px;
       box-shadow: 0 32px 80px rgba(8, 1, 4, 0.62), 0 0 42px rgba(242, 207, 132, 0.18);
       color: var(--arch-ink);
       text-align: center;
@@ -1255,16 +1255,18 @@
       letter-spacing: 0.14em;
       text-transform: uppercase;
       color: var(--arch-ink);
-      margin-bottom: 10px;
+      margin-bottom: 12px;
     }
 
     .studio-title {
       font-family: var(--display);
-      font-size: clamp(1.75rem, 5vw, 2.2rem);
+      font-size: clamp(1.5rem, 5.2vw, 2rem);
       font-weight: 600;
-      line-height: 1.12;
+      line-height: 1.15;
       color: var(--arch-ink-deep);
-      margin-bottom: 6px;
+      max-width: 260px;
+      margin: 0 auto 6px;
+      text-wrap: balance;
     }
 
     .studio-year {
@@ -1276,16 +1278,17 @@
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
-      margin-bottom: 8px;
+      margin-bottom: 10px;
     }
 
     .studio-subtitle {
       font-family: var(--serif);
-      font-size: 1.04rem;
+      font-size: 1.02rem;
       line-height: 1.38;
       color: var(--arch-ink-soft);
       margin: 0 auto 18px;
-      max-width: 340px;
+      max-width: 300px;
+      text-wrap: balance;
     }
 
     .studio-form {
@@ -1332,22 +1335,34 @@
 
     .studio-link-preview {
       display: flex;
+      flex-direction: column;
       align-items: center;
-      gap: 6px;
-      padding: 8px 12px;
+      justify-content: center;
+      gap: 2px;
+      padding: 9px 12px;
       border-radius: 10px;
       background: rgba(94, 15, 32, 0.06);
       border: 1px dashed rgba(196, 150, 68, 0.55);
-      font-size: 0.78rem;
+      font-size: 0.76rem;
+      line-height: 1.35;
       color: var(--arch-ink-soft);
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
+      text-align: center;
+      max-width: 100%;
     }
 
     .studio-link-preview strong {
       color: var(--arch-ink-deep);
+      font-size: 0.73rem;
       font-weight: 600;
+      max-width: 100%;
+    }
+
+    .studio-link-host,
+    .studio-link-slug {
+      display: inline-block;
+      max-width: 100%;
+      overflow-wrap: anywhere;
+      word-break: break-word;
     }
 
     .studio-submit {
